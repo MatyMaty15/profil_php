@@ -17,6 +17,16 @@ $name = isset($data['name']) ? $data['name'] : 'Neznámý autor';
       <h1><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></h1>
     </header>
     <p>Server-side rendered PHP profil.</p>
+    <?php if (!empty($data['skills']) && is_array($data['skills'])): ?>
+    <section>
+      <h2>Dovednosti</h2>
+      <ul>
+        <?php foreach ($data['skills'] as $skill): ?>
+          <li><?php echo htmlspecialchars($skill, ENT_QUOTES, 'UTF-8'); ?></li>
+        <?php endforeach; ?>
+      </ul>
+    </section>
+    <?php endif; ?>
   </main>
 </body>
 </html>
