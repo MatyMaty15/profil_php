@@ -1,0 +1,22 @@
+<?php
+$json = @file_get_contents(__DIR__ . '/profile.json');
+$data = json_decode($json, true) ?: [];
+$name = isset($data['name']) ? $data['name'] : 'Neznámý autor';
+?>
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Profil - <?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></h1>
+    </header>
+    <p>Server-side rendered PHP profil.</p>
+  </main>
+</body>
+</html>
